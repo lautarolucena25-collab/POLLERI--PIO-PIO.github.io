@@ -17,23 +17,6 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <script>
-function renderBranding() {
-  const headerLogo = document.getElementById('header-logo-wrapper');
-  const heroLogo = document.getElementById('hero-logo-wrapper');
-  const footerLogo = document.getElementById('footer-logo-wrapper');
-  const adminLogoPreview = document.getElementById('admin-logo-preview');
-
-  // 1. Logo chico de arriba (Header) y del pie de página (Footer)
-  const logoHeaderHTML = `<img src="https://i.postimg.cc/j23JM9M5/Whats-App-Image-2026-11-27-at-09-36-13.jpg" />`;
-  
-  // 2. Imagen grande de la portada (Hero)
-  const logoHeroHTML = `<img src="https://i.postimg.cc/j23JM9M5/Whats-App-Image-2026-11-27-at-09-36-13.jpg" />`;
-
-  if (headerLogo) headerLogo.innerHTML = logoHeaderHTML;
-  if (heroLogo) heroLogo.innerHTML = logoHeroHTML;
-  if (footerLogo) footerLogo.innerHTML = logoHeaderHTML;
-  if (adminLogoPreview) adminLogoPreview.innerHTML = logoHeaderHTML;
-    tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
