@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#E61C24" />
   <title>Pollería PÍO PÍO | Frescura y Calidad Todos los Días</title>
 <link rel="icon" type="image/png" href="https://i.postimg.cc/j23JM9M5/Whats-App-Image-2026-11-27-at-09-36-13.jpg" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8087044337139562"
@@ -137,6 +139,13 @@
 
       <!-- Acciones Derecha: WhatsApp directo, Admin, Carrito -->
       <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Botón para instalar la aplicación -->
+        <button id="install-app-btn" type="button" onclick="installApp()"
+          class="flex p-2.5 sm:px-3.5 sm:py-2.5 rounded-2xl bg-pio-yellow hover:bg-pio-gold text-pio-black border-2 border-pio-black font-bold text-xs sm:text-sm items-center gap-1.5 transition">
+          <i class="fa-solid fa-download"></i>
+          <span class="hidden sm:inline">Instalar App</span>
+        </button>
+
         <!-- Teléfono / WhatsApp Info -->
         <a id="header-wa-link" href="https://wa.me/543813330961" target="_blank" rel="noopener"
            class="hidden lg:flex items-center gap-2 px-3 py-2 rounded-xl bg-green-50 hover:bg-green-100 border-2 border-green-600 text-green-800 text-xs font-bold transition">
@@ -2730,6 +2739,51 @@
         toast.style.transform = 'translateY(-8px)';
         setTimeout(() => toast.remove(), 300);
       }, 3000);
+    }
+
+    // Instalación de PÍO PÍO como aplicación en celulares compatibles.
+    let deferredInstallPrompt = null;
+    const installAppButton = document.getElementById('install-app-btn');
+
+    window.addEventListener('beforeinstallprompt', (event) => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      installAppButton.classList.remove('hidden');
+      installAppButton.classList.add('flex');
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      installAppButton.classList.add('hidden');
+      installAppButton.classList.remove('flex');
+      showToast('¡PÍO PÍO se instaló correctamente!', 'success');
+    });
+
+    async function installApp() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        installAppButton.classList.add('hidden');
+        installAppButton.classList.remove('flex');
+        return;
+      }
+
+      const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      if (isIOS) {
+        alert('Para instalar PÍO PÍO: tocá el botón Compartir de Safari y elegí “Agregar a pantalla de inicio”.');
+      } else {
+        alert('Si tu navegador permite instalar esta página, abrí el menú del navegador y elegí “Instalar aplicación” o “Agregar a pantalla de inicio”.');
+      }
+    }
+
+    // Registrar el service worker necesario para el funcionamiento PWA.
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch((error) => {
+          console.warn('No se pudo registrar el service worker:', error);
+        });
+      });
     }
   </script>
 </body>
