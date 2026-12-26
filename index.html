@@ -1608,6 +1608,33 @@
       } catch (e) {
         console.error('Error cargando almacenamiento local:', e);
         products = JSON.parse(JSON.stringify(FACTORY_PRODUCTS));
+        // ... final de FACTORY_PRODUCTS:
+      { id: 'caja-filet-iqf', /* ... */ }
+    ];
+
+    // <--- PEGÁ EL BLOQUE NUEVOS_PRODUCTOS RECIÉN ACÁ --->
+    const NUEVOS_PRODUCTOS = [
+      {
+        id: 'dinos-pollo',
+        name: 'Dinos de Pollo',
+        category: 'Rebozados ',
+        price: 9000,
+        unit: 'kg',
+        artType: 'dinos',
+        customImage: 'https://i.postimg.cc/CKP3qRXb/Crispy-Golden-Dinosaur-Nuggets.png',
+        badge: '¡NUEVO!',
+        promo: { type: 'none' }
+      }
+    ];
+
+    NUEVOS_PRODUCTOS.forEach(nuevo => {
+      if (!FACTORY_PRODUCTS.some(p => p.id === nuevo.id)) {
+        FACTORY_PRODUCTS.push(nuevo);
+      }
+    });
+
+    // ... y más abajo sigue:
+    document.addEventListener('DOMContentLoaded', () => {
         settings = { ...DEFAULT_SETTINGS };
         cart = {};
       }
